@@ -14,8 +14,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-from django.conf.urls import url
+from django.urls import path, re_path
 from rest_framework.routers import SimpleRouter
 from drfdemo.views import *
 from rest_framework.urlpatterns import format_suffix_patterns
@@ -28,6 +27,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     # see: http://www.django-rest-framework.org/api-guide/routers/
     # path('name/<name>.json', DemoAPI.as_view({'get': 'get'})),
-    url(r'^v1/name/(?P<name>[a-z]+)', Demo2API.as_view())
+    re_path(r'^v1/name/(?P<name>[a-z]+)', Demo2API.as_view())
 ]
 urlpatterns = format_suffix_patterns(urlpatterns)
